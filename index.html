@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Науково-освітній департамент ННІМВ КНУ | Scientific &amp; Educational Department IIR KNU</title>
-<!-- Опис сайту для Google -->
+  <!-- Опис сайту для Google -->
   <meta name="description" content="Студентський осередок досліджень, міжнародної аналітики, конференцій, освітніх програм та інтелектуальних ігор в Інституті міжнародних відносин (ННІМВ КНУ)." />
   <link rel="canonical" href="https://www.sciedu-iir.pp.ua/" />
 
@@ -119,24 +119,6 @@
 </head>
 <body class="antialiased selection:bg-tealbrand-100 selection:text-tealbrand-900">
 
-  <!-- Top Institutional Utility Strip -->
-  <div class="bg-tealbrand-900 text-tealbrand-100 border-b border-tealbrand-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-[11px] tracking-wide">
-      <div class="flex items-center gap-3 truncate">
-        <span class="font-data uppercase tracking-wider text-tealbrand-200" data-i18n="topbar_inst">ННІМВ КНУ ім. Тараса Шевченка · Київ</span>
-        <span class="hidden sm:inline text-tealbrand-200/40">|</span>
-        <span class="hidden sm:inline font-editorial italic text-paper/85">Scientia potentia est</span>
-      </div>
-      <div class="flex items-center gap-4 shrink-0">
-        <a href="https://t.me/scidep" target="_blank" rel="noopener noreferrer" class="hidden md:inline font-data text-tealbrand-200 hover:text-white transition">@scidep</a>
-        <div class="inline-flex items-center border border-white/20" role="group" aria-label="Language switcher">
-          <button id="langUkBtn" type="button" class="px-2.5 py-0.5 font-data text-[11px] font-medium transition">UA</button>
-          <button id="langEnBtn" type="button" class="px-2.5 py-0.5 font-data text-[11px] font-medium transition">EN</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Editorial Masthead Header -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm double-rule-bottom">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -160,8 +142,12 @@
           <button type="button" data-scroll="join" class="nav-link text-[13px] font-medium text-ink/85 hover:text-tealbrand-600 transition tracking-tight" data-i18n="nav_join">Вакансії</button>
         </nav>
 
-        <!-- Right CTA & Mobile Trigger -->
-        <div class="flex items-center gap-2.5">
+        <!-- Right Controls: Language Switcher + CTA + Mobile Trigger -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="inline-flex items-center border border-ink/20 bg-paper-light" role="group" aria-label="Language switcher">
+            <button id="langUkBtn" type="button" class="px-2.5 py-1.5 font-data text-xs font-medium transition">UA</button>
+            <button id="langEnBtn" type="button" class="px-2.5 py-1.5 font-data text-xs font-medium border-l border-ink/15 transition">EN</button>
+          </div>
           <a href="https://forms.gle/Gd2zdMTYnNCdhg2o7" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-tealbrand-700 hover:bg-tealbrand-800 text-paper-light text-xs font-semibold tracking-wide uppercase transition" data-i18n="btn_join_top">
             Долучитися
           </a>
@@ -1126,11 +1112,11 @@
       const ukBtn = document.getElementById('langUkBtn');
       const enBtn = document.getElementById('langEnBtn');
       if (state.lang === 'uk') {
-        ukBtn.className = 'px-2.5 py-0.5 font-data text-[11px] font-medium bg-paper text-tealbrand-900 transition';
-        enBtn.className = 'px-2.5 py-0.5 font-data text-[11px] font-medium text-tealbrand-200 hover:text-white transition';
+        ukBtn.className = 'px-2.5 py-1.5 font-data text-xs font-medium bg-tealbrand-700 text-paper-light transition';
+        enBtn.className = 'px-2.5 py-1.5 font-data text-xs font-medium border-l border-ink/15 text-muted hover:text-ink transition';
       } else {
-        enBtn.className = 'px-2.5 py-0.5 font-data text-[11px] font-medium bg-paper text-tealbrand-900 transition';
-        ukBtn.className = 'px-2.5 py-0.5 font-data text-[11px] font-medium text-tealbrand-200 hover:text-white transition';
+        enBtn.className = 'px-2.5 py-1.5 font-data text-xs font-medium border-l border-ink/15 bg-tealbrand-700 text-paper-light transition';
+        ukBtn.className = 'px-2.5 py-1.5 font-data text-xs font-medium text-muted hover:text-ink transition';
       }
     }
 
@@ -1508,34 +1494,6 @@
     function setLang(lang) {
       state.lang = lang;
       try { localStorage.setItem('scidep_lang', lang); } catch (e) {}
-      document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
-      document.getElementById('lightboxPrevBtn').addEventListener('click', () => {
-        if (lbPhotos.length < 2) return;
-        lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
-        updateLightboxView();
-      });
-      document.getElementById('lightboxNextBtn').addEventListener('click', () => {
-        if (lbPhotos.length < 2) return;
-        lbIndex = (lbIndex + 1) % lbPhotos.length;
-        updateLightboxView();
-      });
-      document.getElementById('photoLightbox').addEventListener('click', (e) => {
-        if (e.target.id === 'photoLightbox') closeLightbox();
-      });
-      document.addEventListener('keydown', (e) => {
-        const modal = document.getElementById('photoLightbox');
-        if (modal.classList.contains('hidden')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft' && lbPhotos.length > 1) {
-          lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
-          updateLightboxView();
-        }
-        if (e.key === 'ArrowRight' && lbPhotos.length > 1) {
-          lbIndex = (lbIndex + 1) % lbPhotos.length;
-          updateLightboxView();
-        }
-      });
-
       renderAll();
     }
 
@@ -1601,6 +1559,34 @@
         document.body.removeChild(ta);
         showToast(i18n[state.lang].toast_copied);
       }
+
+      document.getElementById('lightboxCloseBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrevBtn').addEventListener('click', () => {
+        if (lbPhotos.length < 2) return;
+        lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
+        updateLightboxView();
+      });
+      document.getElementById('lightboxNextBtn').addEventListener('click', () => {
+        if (lbPhotos.length < 2) return;
+        lbIndex = (lbIndex + 1) % lbPhotos.length;
+        updateLightboxView();
+      });
+      document.getElementById('photoLightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'photoLightbox') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('photoLightbox');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft' && lbPhotos.length > 1) {
+          lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
+          updateLightboxView();
+        }
+        if (e.key === 'ArrowRight' && lbPhotos.length > 1) {
+          lbIndex = (lbIndex + 1) % lbPhotos.length;
+          updateLightboxView();
+        }
+      });
 
       renderAll();
     });
